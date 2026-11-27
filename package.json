@@ -1,0 +1,19 @@
+{
+  "name": "tapeear-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TapeEar — Live Market Audio-to-Action Copilot for Even Realities G2",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/g2-app"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "sim": "node scripts/sim.mjs",
+    "build": "npm run build --workspace=@tapeear/shared && npm run build --workspace=@tapeear/server && npm run build --workspace=@tapeear/g2-app",
+    "pack:ehpk": "npm run pack:ehpk --workspace=@tapeear/g2-app",
+    "test": "node --no-warnings --test scripts/verify-e2e.mjs",
+    "start:server": "node --no-warnings apps/server/dist/index.js"
+  }
+}

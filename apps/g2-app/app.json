@@ -1,0 +1,25 @@
+{
+  "package_id": "com.tapeear.g2copilot",
+  "edition": "202601",
+  "name": "TapeEar",
+  "version": "0.1.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Connects to TapeEar backend for live market feeds, speech catalyst extraction, and testnet order execution.",
+      "whitelist": [
+        "http://localhost:8787",
+        "http://127.0.0.1:8787"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Streams public financial broadcast audio and push-to-talk voice commands without storing audio."
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}
