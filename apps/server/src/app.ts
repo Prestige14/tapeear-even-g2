@@ -110,6 +110,7 @@ export function createTapeEarApp(options: TapeEarAppOptions = {}): TapeEarRuntim
   };
 
   const telegram = new TelegramService(store, {
+    onStatusChanged: () => notifyListeners(),
     onPairSuccess: () => notifyListeners(),
     onPlaybookUpdated: () => notifyListeners(),
     onTriggerReplay: async (scenarioArg) => {

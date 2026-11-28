@@ -2,6 +2,7 @@ import { CatalystCard, ExecutionReceipt, PlaybookConfig, PositionSummary } from 
 import { TapeEarStore } from '../db/store.js';
 
 export interface TelegramCallbacks {
+  onStatusChanged?: () => void;
   onPairSuccess: () => void;
   onPlaybookUpdated: (playbook: PlaybookConfig) => void;
   onTriggerReplay: (scenarioIdOrAlias: string) => Promise<CatalystCard | null>;
@@ -61,13 +62,14 @@ export class TelegramService {
 
     try {
       const meRes = await fetch(`https://api.telegram.org/bot${token}/getMe`, {
-        signal: AbortSignal.timeout(5000),
+        signal: AbortSignal.timeout(8000),
       });
       if (meRes.ok) {
         const data = (await meRes.json()) as { ok: boolean; result?: { username?: string } };
         if (data.ok) {
           this.connected = true;
           this.botUsername = data.result?.username;
+          this.callbacks.onStatusChanged?.();
         }
       }
     } catch {
