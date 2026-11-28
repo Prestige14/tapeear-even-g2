@@ -10,3 +10,4 @@ data/
 *.log
 npm-debug.log*
 .vite/
+*.mp4
