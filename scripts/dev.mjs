@@ -9,7 +9,7 @@ const rootDir = path.resolve(__dirname, '..');
 function launch(label, cwd, scriptArgs) {
   const child = spawn(process.execPath, scriptArgs, {
     cwd,
-    stdio: ['inherit', 'pipe', 'pipe'],
+    stdio: ['ignore', 'pipe', 'pipe'],
   });
 
   child.stdout?.on('data', (chunk) => {
